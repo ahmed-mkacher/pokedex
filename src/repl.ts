@@ -4,7 +4,7 @@ export function startREPL(state: State) {
   const rl = state.interface
 
   rl.prompt();
-  rl.on('line', (line: string) => {
+  rl.on('line', async (line: string) => {
     const input = cleanInput(line);
 
     if (input.length !== 0) {
@@ -18,7 +18,7 @@ export function startREPL(state: State) {
 
       if (keys.includes(user_command)) {
         try {
-          registry[user_command].callback(state);
+          await registry[user_command].callback(state);
         } catch (err) {
           if (err instanceof Error)
             console.log(err.message);
