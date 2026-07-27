@@ -1,4 +1,5 @@
 import { exit_command } from "../commands/exit.js";
+import { explore_command } from "../commands/explore.js";
 import { help_command } from "../commands/help.js";
 import { map_command } from "../commands/map.js";
 import { mapb_command } from "../commands/mapb.js";
@@ -25,6 +26,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "mapb",
       description: "Display the previous 20 lcation areas",
       callback: mapb_command,
+    },
+    explore: {
+      name: "explore",
+      description: "Show all Pokemon found in area",
+      callback: explore_command,
     }
   };
 }

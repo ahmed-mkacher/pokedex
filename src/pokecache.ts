@@ -21,10 +21,10 @@ export class Cache {
     this.#cache.set(key, value);
   }
 
-  get(key: string) {
+  get<T>(key: string) {
     if (!this.#cache.get(key))
       return undefined
-    return this.#cache.get(key);
+    return this.#cache.get(key)?.val as T;
   }
 
   #reap() {

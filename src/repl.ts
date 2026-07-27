@@ -6,6 +6,7 @@ export function startREPL(state: State) {
   rl.prompt();
   rl.on('line', async (line: string) => {
     const input = cleanInput(line);
+    const args = input.slice(1);
 
     if (input.length === 0) {
       rl.prompt()
@@ -23,7 +24,7 @@ export function startREPL(state: State) {
     }
 
     try {
-      await cmd.callback(state);
+      await cmd.callback(state, ...args);
     } catch (err) {
       if (err instanceof Error)
         console.log(err.message);

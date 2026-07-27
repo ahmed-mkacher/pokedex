@@ -2,9 +2,11 @@ import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
-  #cache = new Cache(60000 * 5);
+  #cache: Cache;
 
-  constructor() {}
+  constructor(cache_interval: number) {
+    this.#cache = new Cache(cache_interval);
+  }
 
   public static getBaseURL(): string {
     return this.baseURL;
@@ -15,8 +17,9 @@ export class PokeAPI {
       throw new Error("Please provide a valid URL.");
 
     try {
-      if (this.#cache.get(pageURL))
-        return this.#cache.get(pageURL)?.val;
+      const entry = this.#cache.get<ShallowLocations>(pageURL);
+      if (entry)
+        return entry;
 
       const resp = await fetch(pageURL);
 
@@ -36,8 +39,9 @@ export class PokeAPI {
     const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
 
     try {
-      if (this.#cache.get(url))
-        return this.#cache.get(url)?.val;
+      const entry = this.#cache.get<Location>(url);
+      if (entry)
+        return entry;
 
       const resp = await fetch(url);
 
@@ -58,10 +62,61 @@ export type ShallowLocations = {
   count: number;
   next: string;
   previous: string;
-  results: Location[];
+  results: {
+    name: string;
+    url: string;
+  }[];
 };
 
 export type Location = {
+  encounter_method_rates: {
+    encounter_method: {
+      name: string;
+      url: string;
+    };
+    version_details: {
+      rate: number;
+      version: {
+        name: string;
+        url: string;
+      };
+    }[];
+  }[];
+  game_index: number;
+  id: number;
+  location: {
+    name: string;
+    url: string;
+  };
   name: string;
-  url: string;
+  names: {
+    language: {
+      name: string;
+      url: string;
+    };
+    name: string;
+  }[];
+  pokemon_encounters: {
+    pokemon: {
+      name: string;
+      url: string;
+    };
+    version_details: {
+      encounter_details: {
+        chance: number;
+        condition_values: any[];
+        max_level: number;
+        method: {
+          name: string;
+          url: string;
+        };
+        min_level: number;
+      }[];
+      max_chance: number;
+      version: {
+        name: string;
+        url: string;
+      };
+    }[];
+  }[];
 };

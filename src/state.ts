@@ -6,7 +6,7 @@ import { PokeAPI } from "./pokeapi.js";
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => Promise<void>;
+  callback: (state: State, ...args: string[]) => Promise<void>;
 };
 
 export type State = {
@@ -17,7 +17,7 @@ export type State = {
   previousLocationsURL: string | null;
 }
 
-export function init_state() {
+export function init_state(cache_ttl: number) {
   return {
     interface: createInterface({
       input: stdin,
@@ -25,7 +25,7 @@ export function init_state() {
       prompt: "Pokedex > "
     }),
     commands: getCommands(),
-    pokeapi: new PokeAPI(),
+    pokeapi: new PokeAPI(cache_ttl),
     nextLocationsURL: `${PokeAPI.getBaseURL()}/location-area?offset=0`,
     previousLocationsURL: null,
   }
