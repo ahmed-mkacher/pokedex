@@ -7,25 +7,26 @@ export function startREPL(state: State) {
   rl.on('line', async (line: string) => {
     const input = cleanInput(line);
 
-    if (input.length !== 0) {
-      const user_command = input[0];
-      const registry = state.commands;
-      const keys = [];
+    if (input.length === 0) {
+      rl.prompt()
+      return;
+    }
 
-      for (const command in registry) {
-        keys.push(command);
-      }
+    const user_command = input[0];
+    const registry = state.commands;
+    const cmd = registry[user_command];
 
-      if (keys.includes(user_command)) {
-        try {
-          await registry[user_command].callback(state);
-        } catch (err) {
-          if (err instanceof Error)
-            console.log(err.message);
-        }
-      } else {
-        console.log("Unknown command");
-      }
+    if (!cmd) {
+      console.log(`Unknown command: "${user_command}". Type "help" for a list of commands.`);
+      rl.prompt();
+      return;
+    }
+
+    try {
+      await cmd.callback(state);
+    } catch (err) {
+      if (err instanceof Error)
+        console.log(err.message);
     }
 
     rl.prompt();
