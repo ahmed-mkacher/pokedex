@@ -56,6 +56,28 @@ export class PokeAPI {
       throw new Error(`Error fetching location detailS: ${(err as Error).message}`)
     }
   }
+
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
+
+    try {
+      const entry = this.#cache.get<Pokemon>(url);
+      if (entry)
+        return entry;
+
+      const resp = await fetch(url);
+
+      if (!resp.ok)
+        throw new Error(`${resp.status}: ${resp.statusText}`);
+
+      const pokemon: Pokemon = await resp.json();
+      this.#cache.add(url, pokemon);
+
+      return pokemon;
+    } catch (err) {
+      throw new Error(`Error fetching location detailS: ${(err as Error).message}`)
+    }
+  }
 }
 
 export type ShallowLocations = {
@@ -120,3 +142,9 @@ export type Location = {
     }[];
   }[];
 };
+
+export type Pokemon = {
+  id: number
+  name: string
+  base_experience: number
+}

@@ -1,3 +1,4 @@
+import { catch_command } from "../commands/catch.js";
 import { exit_command } from "../commands/exit.js";
 import { explore_command } from "../commands/explore.js";
 import { help_command } from "../commands/help.js";
@@ -28,9 +29,14 @@ export function getCommands(): Record<string, CLICommand> {
       callback: mapb_command,
     },
     explore: {
-      name: "explore",
+      name: "explore <location_name>",
       description: "Show all Pokemon found in area",
       callback: explore_command,
+    },
+    catch: {
+      name: "catch <pokemon_name>",
+      description: "Throw a Pokeball at a Pokemon to try and catch it",
+      callback: catch_command,
     }
-  };
+   };
 }

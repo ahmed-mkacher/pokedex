@@ -1,7 +1,7 @@
 import { createInterface, type Interface } from "readline";
 import { getCommands } from "./lib/command_registry.js";
 import { stdin, stdout } from "process";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, Pokemon } from "./pokeapi.js";
 
 export type CLICommand = {
   name: string;
@@ -13,6 +13,11 @@ export type State = {
   interface: Interface;
   commands: Record<string, CLICommand>
   pokeapi: PokeAPI;
+  pokedex: Record<string, Pokemon>,
+  last_catch: {
+    pokemon_name: string;
+    streak: number;
+  },
   nextLocationsURL: string;
   previousLocationsURL: string | null;
 }
@@ -26,6 +31,11 @@ export function init_state(cache_ttl: number) {
     }),
     commands: getCommands(),
     pokeapi: new PokeAPI(cache_ttl),
+    pokedex: {},
+    last_catch: {
+      pokemon_name: "",
+      streak: 1,
+    },
     nextLocationsURL: `${PokeAPI.getBaseURL()}/location-area?offset=0`,
     previousLocationsURL: null,
   }
