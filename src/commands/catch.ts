@@ -1,9 +1,8 @@
 import { State } from "../state.js";
 
 export async function catch_command(state: State, ...args: string[]) {
-  if (args.length !== 1) {
+  if (args.length !== 1)
     throw new Error("you must provide a Pokemon name");
-  }
 
   const prey = args[0];
   console.log(`Throwing a Pokeball at ${prey}...`);
@@ -19,7 +18,7 @@ export async function catch_command(state: State, ...args: string[]) {
   }
 
   if (chance === 0) {
-    state.pokedex.prey = pokemon;
+    state.pokedex[prey] = pokemon;
     console.log(`${pokemon.name} was caught!`)
     state.last_catch = {
       pokemon_name: "",

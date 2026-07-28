@@ -1,9 +1,8 @@
 import { State } from "../state.js";
 
 export async function explore_command(state: State, ...args: string[]) {
-  if (args.length !== 1) {
-      throw new Error("you must provide a location name");
-  }
+  if (args.length !== 1)
+    throw new Error("you must provide a location name");
 
   const result = await state.pokeapi.fetchLocation(args[0]);
 
